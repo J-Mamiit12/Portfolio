@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joshua Mamiit | About Me</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- 1. CORE STYLES --- */
+        /* Ito ang mga kulay na ginamit natin sa ibang page para consistent */
+        :root {
+            --primary-color: #739d77;
+            --cream: #faebd7;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --card-bg: rgba(255, 255, 255, 0.05); /* Kulay ng background ng bawat card */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--primary-color);
+            background-image: linear-gradient(135deg, #739d77 0%, #2d4530 100%);
+            color: var(--cream);
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* --- 2. MAIN CONTAINER --- */
+        /* Ang malaking box sa gitna */
+        .main-container {
+            width: 100%;
+            max-width: 900px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- 3. HEADER & NAV --- */
+        header { text-align: center; margin-bottom: 40px; }
+        
+        h1 { font-weight: 600; letter-spacing: 1px; margin-bottom: 20px; }
+
+        /* Navigation Menu */
+        nav { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+        nav a {
+            text-decoration: none; color: var(--cream);
+            padding: 8px 20px; border: 1px solid var(--cream);
+            border-radius: 30px; transition: 0.3s;
+            font-size: 0.9em;
+        }
+        /* Active state para alam na nasa About page tayo */
+        nav a:hover, nav a.active { 
+            background: var(--cream); 
+            color: #2d4530; 
+            font-weight: bold;
+        }
+
+        /* --- 4. ABOUT CONTENT (Card Design) --- */
+        /* Grid system para sa mga cards (My Story, My Goal, Hobbies) */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Auto-adjust ang columns */
+            gap: 25px; /* Espasyo sa pagitan ng cards */
+        }
+
+        /* Design ng bawat card (Box) */
+        .about-card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 15px;
+            border-top: 3px solid var(--cream); /* Accent na guhit sa taas ng card */
+            transition: 0.3s;
+            position: relative;
+        }
+
+        /* Pag tinapat ang mouse, aangat ang card */
+        .about-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Malaking icon sa loob ng card */
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--cream);
+            opacity: 0.8;
+        }
+
+        .about-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .about-card p {
+            line-height: 1.6; /* Espasyo ng bawat linya ng text para madaling basahin */
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        /* Highlight specific words: Ito yung may background na rectangle sa text */
+        .highlight {
+            font-weight: 600;
+            color: #fff;
+            background: rgba(250, 235, 215, 0.2);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        /* --- 5. HOBBIES LIST --- */
+        /* Style para sa listahan sa ilalim */
+        .hobbies-list {
+            list-style: none; /* Tinatanggal ang default bullets */
+            margin-top: 10px;
+        }
+        .hobbies-list li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        /* Style ng icons sa listahan */
+        .hobbies-list i {
+            margin-right: 10px;
+            width: 25px;
+            text-align: center;
+        }
+
+        /* --- FOOTER --- */
+        footer { text-align: center; font-size: 0.8em; margin-top: 40px; opacity: 0.7; }
+        
+        /* Responsive: Pag cellphone, isang column na lang */
+        @media (max-width: 600px) {
+            .main-container { padding: 20px; }
+            .about-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main-container">
+        
+        <header>
+            <h1><i class="fas fa-user-circle"></i> About Me</h1>
+            <nav>
+                <a href="Personal Website.html">Homepage</a>
+                <a href="Personal Details.html">Personal Details</a>
+                <a href="aboutpage.html" class="active">About Page</a>
+                <a href="gallery.html">Gallery</a>
+            </nav>
+        </header>
+
+        <section class="about-grid">
+            
+            <div class="about-card">
+                <div class="card-icon"><i class="fas fa-book-open"></i></div>
+                <h3>My Story</h3>
+                <p>
+                    I am a student at <span class="highlight">LSPU-SPCC</span> currently taking up Bachelor of Science In <span class="highlight">Information Technology</span>.
+                    <br><br>
+                    I have always been curious about how the internet works. I am deeply interested in <strong>networking</strong> and I want to learn more about how data flows across the globe securely and efficiently.
+                </p>
+            </div>
+
+            <div class="about-card">
+                <div class="card-icon"><i class="fas fa-bullseye"></i></div>
+                <h3>My Goal</h3>
+                <p>
+                    My ultimate goal is to finish my studies and become a professional in the IT field.
+                    <br><br>
+                    I aspire to use my technical skills to <span class="highlight">help people</span> and create useful programs that solve real-world problems. I believe technology is the key to a better future.
+                </p>
+            </div>
+
+            <div class="about-card" style="grid-column: 1 / -1;"> 
+                <div class="card-icon"><i class="fas fa-gamepad"></i></div>
+                <h3>Hobbies & Interests</h3>
+                <p>When I am not studying code or configuring networks, I enjoy:</p>
+                
+                <ul class="hobbies-list">
+                    <li>
+                        <i class="fas fa-film"></i> 
+                        <span><strong>Watching Movies:</strong> I love Sci-Fi and Action films.</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-headset"></i> 
+                        <span><strong>Playing Online Games:</strong> Competitive gaming helps me relax.</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-users"></i> 
+                        <span><strong>Family Time:</strong> Spending quality time with my loved ones.</span>
+                    </li>
+                </ul>
+            </div>
+
+        </section>
+
+        
+
+    </div>
+
+</body>
+</html>

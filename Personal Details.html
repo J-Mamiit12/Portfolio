@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joshua Mamiit | Personal Details</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- 1. CORE STYLES (Matches Homepage) --- */
+        /* Ito ang mga variables para parehas ang kulay nito sa Homepage mo */
+        :root {
+            --primary-color: #739d77;
+            --cream: #faebd7;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --item-bg: rgba(255, 255, 255, 0.05); /* Bagong variable para sa kulay ng info boxes */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--primary-color);
+            background-image: linear-gradient(135deg, #739d77 0%, #2d4530 100%);
+            color: var(--cream);
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* --- 2. MAIN CONTAINER --- */
+        /* Ang lalagyan sa gitna (parehas ng style sa Homepage) */
+        .main-container {
+            width: 100%;
+            max-width: 900px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- 3. HEADER & NAV --- */
+        header { text-align: center; margin-bottom: 30px; }
+        
+        h1 { font-weight: 600; letter-spacing: 1px; margin-bottom: 20px; }
+
+        /* Navigation Menu */
+        nav { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+        nav a {
+            text-decoration: none; color: var(--cream);
+            padding: 8px 20px; border: 1px solid var(--cream);
+            border-radius: 30px; transition: 0.3s;
+            font-size: 0.9em;
+        }
+        
+        /* Special style para sa "Active" link (para alam ng user na nasa Personal Details page siya) */
+        nav a:hover, nav a.active { 
+            background: var(--cream); 
+            color: #2d4530; 
+            font-weight: bold;
+        }
+
+        /* --- 4. DETAILS GRID (Bagong Design) --- */
+        .details-section {
+            margin-top: 20px;
+        }
+
+        /* Design para sa label ng section (e.g., "Basic Information") */
+        .section-title {
+            font-size: 1.2rem;
+            border-bottom: 1px solid rgba(250, 235, 215, 0.3); /* Guhit sa ilalim ng title */
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            margin-top: 30px;
+            color: var(--cream);
+        }
+
+        /* The Grid layout: Ito ang nag-aayos ng mga boxes para maging tiles */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Automatic ang column depende sa screen */
+            gap: 15px; /* Espasyo sa pagitan ng boxes */
+        }
+
+        /* Design ng bawat Info Box (Lalagyan ng info) */
+        .info-box {
+            background: var(--item-bg);
+            padding: 15px 20px;
+            border-radius: 12px;
+            display: flex; /* Para magkatabi ang icon at text */
+            align-items: center;
+            border-left: 4px solid var(--cream); /* Accent na guhit sa kaliwa */
+            transition: all 0.3s ease;
+        }
+
+        /* Effect pag tinutok ang mouse sa box */
+        .info-box:hover {
+            transform: translateX(5px); /* Gagalaw pakanan nang konti */
+            background: rgba(255,255,255,0.15);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Design para sa icon sa kaliwa ng box */
+        .icon {
+            font-size: 1.2rem;
+            margin-right: 15px;
+            width: 30px;
+            text-align: center;
+            opacity: 0.8;
+        }
+
+        /* Label (e.g., "Full Name") */
+        .label {
+            font-size: 0.85rem;
+            opacity: 0.7;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        /* Ang mismong detalye (e.g., "Joshua Mamiit") */
+        .value {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* Style para sa links sa loob ng box (Email at FB) */
+        .value a { color: var(--cream); text-decoration: none; border-bottom: 1px dotted var(--cream); transition: 0.3s; }
+        .value a:hover { color: #fff; border-bottom: 1px solid #fff; }
+
+        /* --- FOOTER --- */
+        footer { text-align: center; font-size: 0.8em; margin-top: 40px; opacity: 0.7; }
+
+        /* Responsive: Pag cellphone, magiging isang column na lang ang grid */
+        @media (max-width: 600px) {
+            .main-container { padding: 20px; }
+            .info-grid { grid-template-columns: 1fr; } /* Stack on phone */
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main-container">
+        
+        <header>
+            <h1><i class="fas fa-id-card"></i> Personal Details</h1>
+            <nav>
+                <a href="Personal Website.html">Homepage</a>
+                <a href="Personal Details.html" class="active">Personal Details</a>
+                <a href="aboutpage.html">About Page</a>
+                <a href="gallery.html">Gallery</a>
+            </nav>
+        </header>
+
+        <div class="details-section">
+            <h3 class="section-title">Basic Information</h3>
+            <div class="info-grid">
+                
+                <div class="info-box">
+                    <div class="icon"><i class="fas fa-user"></i></div>
+                    <div>
+                        <span class="label">Full Name</span>
+                        <span class="value">Joshua Oriel Mamiit</span>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <div class="icon"><i class="fas fa-hourglass-half"></i></div>
+                    <div>
+                        <span class="label">Age</span>
+                        <span class="value">19 Years Old</span>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <div class="icon"><i class="fas fa-birthday-cake"></i></div>
+                    <div>
+                        <span class="label">Birthday</span>
+                        <span class="value">May 12, 2006</span>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div>
+                        <span class="label">Birthplace</span>
+                        <span class="value">Pila, Laguna</span>
+                    </div>
+                </div>
+
+                <div class="info-box" style="grid-column: 1 / -1;"> 
+                    <div class="icon"><i class="fas fa-home"></i></div>
+                    <div>
+                        <span class="label">Address</span>
+                        <span class="value">Purok 2, Santa Cruz, San Pablo City, Laguna</span>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <div class="icon"><i class="fas fa-flag"></i></div>
+                    <div>
+                        <span class="label">Nationality</span>
+                        <span class="value">Filipino</span>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <div class="icon"><i class="fas fa-pray"></i></div>
+                    <div>
+                        <span class="label">Religion</span>
+                        <span class="value">Catholic</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="details-section">
+            <h3 class="section-title">Contact Details</h3>
+            <div class="info-grid">
+                
+                <div class="info-box">
+                    <div class="icon"><i class="fas fa-envelope"></i></div>
+                    <div>
+                        <span class="label">Email Address</span>
+                        <span class="value">
+                            <a href="mailto:joshuamamiit@gmail.com">joshuamamiit@gmail.com</a>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <div class="icon"><i class="fas fa-phone"></i></div>
+                    <div>
+                        <span class="label">Phone Number</span>
+                        <span class="value">+63 912 345 678</span>
+                    </div>
+                </div>
+
+                <div class="info-box" style="grid-column: 1 / -1;">
+                    <div class="icon"><i class="fab fa-facebook"></i></div>
+                    <div>
+                        <span class="label">Facebook</span>
+                        <span class="value">
+                            <a href="https://www.facebook.com/joshuamamiit.12" target="_blank">Joshua Oriel Mamiit</a>
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        
+
+    </div>
+
+</body>
+</html>

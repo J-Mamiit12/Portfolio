@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joshua Mamiit | Portfolio</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- 1. CORE VARIABLES & RESET --- */
+        /* Dito sine-set ang mga pangunahing kulay para madaling palitan lahat nang sabay-sabay */
+        :root {
+            --primary-color: #739d77; /* Kulay berde */
+            --cream: #faebd7;         /* Kulay cream/white */
+            --glass-bg: rgba(255, 255, 255, 0.1); /* Effect na parang salamin */
+        }
+
+        /* Tinatanggal ang default na space/margin ng browser */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        /* Design para sa buong likod ng page (Background) */
+        body {
+            background-color: var(--primary-color);
+            background-image: linear-gradient(135deg, #739d77 0%, #2d4530 100%); /* Gradient na kulay */
+            color: var(--cream);
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex; /* Para gitna lahat ng content */
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* --- 2. MAIN CONTAINER --- */
+        /* Ito yung "box" sa gitna na kinalalagyan ng profile mo */
+        .main-container {
+            width: 100%;
+            max-width: 900px;
+            background: var(--glass-bg); /* Gamit ang glass effect */
+            backdrop-filter: blur(10px); /* Pampalabo ng likod (blur) */
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px; /* Para pabilog ang kanto */
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2); /* Shadow sa ilalim */
+            padding: 40px;
+            animation: fadeIn 1s ease-in-out; /* Animation pag-load */
+        }
+
+        /* Animation para dahan-dahang lumitaw ang box */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- 3. HEADER --- */
+        /* Gitnang alignment para sa picture at pangalan */
+        header { text-align: center; margin-bottom: 40px; }
+        
+        /* Design para sa profile picture */
+        .profile-pic {
+            width: 150px; height: 150px;
+            border-radius: 50%; /* Ginagawang bilog ang picture */
+            border: 4px solid var(--cream);
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        /* Pag tinapat ang mouse sa picture, lalaki ito nang konti */
+        .profile-pic:hover { transform: scale(1.1); }
+
+        /* Design para sa menu buttons (Homepage, About, etc.) */
+        nav { margin-top: 20px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+        nav a {
+            text-decoration: none; color: var(--cream);
+            padding: 8px 20px; border: 1px solid var(--cream);
+            border-radius: 30px; transition: 0.3s;
+        }
+        /* Kulay pag tinapat ang mouse sa buttons */
+        nav a:hover { background: var(--cream); color: #2d4530; }
+
+        /* --- 4. EDUCATION CARDS --- */
+        /* Para naka-grid o tiles ang layout ng schools */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Auto-adjust sa size ng screen */
+            gap: 20px;
+        }
+
+        /* Design ng bawat card ng school */
+        .info-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 5px solid var(--cream); /* Guhit sa kaliwa */
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden; 
+            cursor: pointer;
+            
+            /* Sinisigurado na sakop ng image ang buong card */
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Sinisigurado na nasa ibabaw ang text kahit may background image */
+        .info-card h3, .info-card h4, .info-card p {
+            position: relative;
+            z-index: 2; 
+        }
+
+        /* Effect pag tinapat ang mouse sa school card (aangat at magkaka-shadow) */
+        .info-card:hover {
+            transform: translateY(-10px);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.9); /* Para mabasa ang text kahit madilim ang background */
+            border-left-color: #ff7f50; /* Magiging orange ang gilid */
+        }
+
+        /* --- 5. SCHOOL BACKGROUND IMAGES --- */
+        /* Dito naglo-load ang background image pag tinutok ang mouse sa specific na school */
+        
+        /* College */
+        #college:hover {
+            /* Palitan mo ang 'piclspu.jpg' ng tamang file name kung kailangan */
+            background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('piclspu.jpg');
+        }
+
+        /* Senior High */
+        #senior:hover {
+            background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('piccdlshs.jpg');
+        }
+
+        /* Secondary */
+        #secondary:hover {
+            background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('picsanvicente.jpg');
+        }
+
+        /* Primary  */
+        #primary:hover {
+            background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('picsces.jpg');
+        }
+
+
+        /* --- 6. SKILLS & INTERESTS --- */
+        /* Layout para magkatabi ang Skills at Interests */
+        .skills-wrapper { display: flex; flex-wrap: wrap; gap: 30px; margin-top: 20px; }
+        
+        /* Design ng mga buttons/tags (hal. HTML, Movies) */
+        .tag {
+            background: rgba(250, 235, 215, 0.2);
+            padding: 10px 20px;
+            border-radius: 30px; 
+            margin: 5px;
+            display: inline-block;
+            cursor: pointer;
+            position: relative; 
+            transition: 0.3s;
+        }
+
+        /* Pag tinapat ang mouse sa tag */
+        .tag:hover {
+            background: var(--cream);
+            color: #2d4530;
+            transform: scale(1.1); 
+        }
+
+        /* Tooltip Logic - Ito yung maliit na box na lumalabas sa taas pag tinutok ang mouse */
+        .tag:hover::after {
+            content: attr(data-info); /* Kinukuha ang text sa 'data-info' attribute sa HTML */
+            position: absolute;
+            bottom: 125%; 
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #333;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            white-space: nowrap; 
+            opacity: 0;
+            animation: showTooltip 0.3s forwards; /* Animation ng paglitaw */
+            pointer-events: none;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+
+        /* Ito yung maliit na tatsulok sa ilalim ng tooltip */
+        .tag:hover::before {
+            content: '';
+            position: absolute;
+            bottom: 115%;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 6px;
+            border-style: solid;
+            border-color: #333 transparent transparent transparent;
+            opacity: 0;
+            animation: showTooltip 0.3s forwards;
+        }
+
+        @keyframes showTooltip {
+            to { opacity: 1; transform: translateX(-50%) translateY(-5px); }
+        }
+
+        /* --- FOOTER --- */
+        /* Copyright section sa pinaka-baba */
+        footer { text-align: center; font-size: 0.8em; margin-top: 40px; opacity: 0.7; }
+        
+        /* Responsive: Pag cellphone ang gamit, liliit ang padding */
+        @media (max-width: 600px) {
+            .main-container { padding: 20px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main-container">
+        
+        <header>
+            <img src="Laboratory Activity/PICOFME.jpg" alt="Joshua Mamiit" class="profile-pic">
+            <h1>Welcome to my Portfolio</h1>
+            <nav>
+                <a href="Personal Website.html">Homepage</a>
+                <a href="Personal Details.html">Personal Details</a>
+                <a href="aboutpage.html">About Page</a>
+                <a href="gallery.html">Gallery</a>
+            </nav>
+        </header>
+
+        <section>
+            <h2>Hi, I'm Joshua Mamiit!</h2>
+            <p style="opacity: 0.9; line-height: 1.6;">
+                This is my first time creating my own website. I am an aspiring developer passionate about learning how the web works. Explore this site to learn more about my journey.
+            </p>
+        </section>
+
+        <br><hr style="opacity: 0.3"><br>
+
+        <section id="education">
+            <h2><i class="fas fa-graduation-cap"></i> Educational Background</h2>
+            <div class="grid-container">
+                
+                <div class="info-card" id="college">
+                    <h3>Tertiary / College</h3>
+                    <h4>LSPU - SPCC</h4>
+                    <p>Barangay Del Remedio, San Pablo City (2024-Present)</p>
+                </div>
+
+                <div class="info-card" id="senior">
+                    <h3>Senior High School</h3>
+                    <h4>Crescencia Drucila Lopez SHS</h4>
+                    <p>Brgy. San Roque, San Pablo City (2021-2023)</p>
+                </div>
+
+                <div class="info-card" id="secondary">
+                    <h3>Secondary</h3>
+                    <h4>San Vicente Integrated School</h4>
+                    <p>Brgy. San Vicente, San Pablo City (2017-2020)</p>
+                </div>
+
+                <div class="info-card" id="primary">
+                    <h3>Primary</h3>
+                    <h4>Santa Cruz Elementary</h4>
+                    <p>Brgy. Santa Cruz (Putol), San Pablo City (2011-2016)</p>
+                </div>
+            </div>
+        </section>
+
+        <br><hr style="opacity: 0.3"><br>
+
+        <section id="skills">
+            <div class="skills-wrapper">
+                
+                <div style="flex: 1;">
+                    <h3><i class="fas fa-code"></i> Learning Focus</h3>
+                    <div>
+                        <span class="tag" data-info="Sir Dungo">HTML & CSS</span>
+                        <span class="tag" data-info="Cabling & Router Config">Networking</span>
+                        <span class="tag" data-info="Hardware Assembly">PC Configuration</span>
+                        <span class="tag" data-info="OOP & Logic">Java & C#</span>
+                    </div>
+                </div>
+
+                <div style="flex: 1;">
+                    <h3><i class="fas fa-heart"></i> Interests</h3>
+                    <div>
+                        <span class="tag" data-info="Action and Scifi">Movies</span>
+                        <span class="tag" data-info="Mobile Legends & CoC">Online Games</span>
+                        <span class="tag" data-info="Recharging energy!">Sleeping</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+       
+
+    </div>
+
+</body>
+</html>
